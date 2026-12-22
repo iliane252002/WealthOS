@@ -6,6 +6,18 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 
+/** Page demandée avant la connexion, limitée à ce site. */
+function destination() {
+  const target = new URLSearchParams(window.location.search).get("callbackUrl");
+  if (!target) return "/";
+  try {
+    const url = new URL(target, window.location.origin);
+    return url.origin === window.location.origin ? url.pathname + url.search : "/";
+  } catch {
+    return "/";
+  }
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [error, setError] = useState("");
@@ -29,7 +41,7 @@ export default function LoginPage() {
       setError(t("auth.invalidCredentials"));
       setLoading(false);
     } else {
-      router.push("/");
+      router.push(destination());
       router.refresh();
     }
   }

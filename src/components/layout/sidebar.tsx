@@ -21,6 +21,7 @@ import {
   CheckSquare,
   HardHat,
   Banknote,
+  Target,
 } from "lucide-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -61,6 +62,7 @@ const navGroups: NavGroup[] = [
     items: [
       { labelKey: "nav.tasks", href: "/tasks", icon: CheckSquare },
       { labelKey: "nav.contractors", href: "/contractors", icon: HardHat },
+      { labelKey: "nav.goals", href: "/objectifs", icon: Target },
     ],
   },
   {
